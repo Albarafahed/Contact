@@ -1,0 +1,12 @@
+C:\Users\Acer\Dropbox\Personal\Advices\2021\18 ADO\Projects\ContactsDataAccessLayer\bin\Debug\ContactsDataAccessLayer.dll
+C:\Users\Acer\Dropbox\Personal\Advices\2021\18 ADO\Projects\ContactsDataAccessLayer\bin\Debug\ContactsDataAccessLayer.pdb
+C:\Users\Acer\Dropbox\Personal\Advices\2021\18 ADO\Projects\ContactsDataAccessLayer\obj\Debug\ContactsDataAccessLayer.csproj.AssemblyReference.cache
+C:\Users\Acer\Dropbox\Personal\Advices\2021\18 ADO\Projects\ContactsDataAccessLayer\obj\Debug\ContactsDataAccessLayer.csproj.CoreCompileInputs.cache
+C:\Users\Acer\Dropbox\Personal\Advices\2021\18 ADO\Projects\ContactsDataAccessLayer\obj\Debug\ContactsDataAccessLayer.dll
+C:\Users\Acer\Dropbox\Personal\Advices\2021\18 ADO\Projects\ContactsDataAccessLayer\obj\Debug\ContactsDataAccessLayer.pdb
+D:\Albara\My Projects\Wnidows Form C#\Full Stack\Contact\ContactsDataAccessLayer\bin\Debug\ContactsDataAccessLayer.dll
+D:\Albara\My Projects\Wnidows Form C#\Full Stack\Contact\ContactsDataAccessLayer\bin\Debug\ContactsDataAccessLayer.pdb
+D:\Albara\My Projects\Wnidows Form C#\Full Stack\Contact\ContactsDataAccessLayer\obj\Debug\ContactsDataAccessLayer.csproj.AssemblyReference.cache
+D:\Albara\My Projects\Wnidows Form C#\Full Stack\Contact\ContactsDataAccessLayer\obj\Debug\ContactsDataAccessLayer.csproj.CoreCompileInputs.cache
+D:\Albara\My Projects\Wnidows Form C#\Full Stack\Contact\ContactsDataAccessLayer\obj\Debug\ContactsDataAccessLayer.dll
+D:\Albara\My Projects\Wnidows Form C#\Full Stack\Contact\ContactsDataAccessLayer\obj\Debug\ContactsDataAccessLayer.pdb
