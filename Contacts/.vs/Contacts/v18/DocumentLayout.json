@@ -7,7 +7,7 @@
       "RelativeMoniker": "D:0:0:{7C0308CB-085A-4B96-A7D3-40BB528325E6}|ContactsPresentationLayer.csproj|solutionrelative:frmlistcontacts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7C0308CB-085A-4B96-A7D3-40BB528325E6}|ContactsPresentationLayer.csproj|d:\\albara\\my projects\\wnidows form c#\\full stack\\contact\\contacts\\frmlistcontacts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{7C0308CB-085A-4B96-A7D3-40BB528325E6}|ContactsPresentationLayer.csproj|D:\\Albara\\My Projects\\Wnidows Form C#\\Full Stack\\Contact\\Contacts\\frmlistcontacts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{7C0308CB-085A-4B96-A7D3-40BB528325E6}|ContactsPresentationLayer.csproj|solutionrelative:frmlistcontacts.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
@@ -32,7 +32,7 @@
               "RelativeDocumentMoniker": "frmListContacts.cs",
               "ToolTip": "D:\\Albara\\My Projects\\Wnidows Form C#\\Full Stack\\Contact\\Contacts\\frmListContacts.cs",
               "RelativeToolTip": "frmListContacts.cs",
-              "ViewState": "AgIAAD8AAAAAAAAAAAAowDQAAABKAAAAAAAAAA==",
+              "ViewState": "AgIAABgAAAAAAAAAAAAYwCQAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-03T03:55:49.275Z",
               "EditorCaption": ""
@@ -46,8 +46,7 @@
               "ToolTip": "D:\\Albara\\My Projects\\Wnidows Form C#\\Full Stack\\Contact\\Contacts\\frmListContacts.cs [Design]",
               "RelativeToolTip": "frmListContacts.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-03T03:55:46.57Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-02-03T03:55:46.57Z"
             }
           ]
         }
