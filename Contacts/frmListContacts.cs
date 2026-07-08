@@ -45,15 +45,16 @@ namespace Contacts
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
            
-          if(  MessageBox.Show("Are you sure you want to delete contact [" + dgvAllContacts.CurrentRow.Cells[0].Value + "]","Confirm Delete",MessageBoxButtons.OKCancel)==DialogResult.OK)
+          if(  MessageBox.Show("Are you sure you want to delete contact [" + dgvAllContacts.CurrentRow.Cells[0] + "]","Confirm Delete",MessageBoxButtons.OKCancel)==DialogResult.OK)
 
             {
 
                 //Perform Delele and refresh
                if( clsContact.DeleteContact((int)dgvAllContacts.CurrentRow.Cells[0].Value))
                 {
-                    MessageBox.Show("Contact Deleted Successfully.");
+                    MessageBox.Show($"Contact Deleted Successfully.{dgvAllContacts.CurrentRow.Cells[0].Value}");
                     _RefreshContactsList();
+                    
                 } 
 
                else
@@ -63,6 +64,7 @@ namespace Contacts
           
 
         }
+       
 
         private void frmListContacts_Load(object sender, EventArgs e)
         {
@@ -77,6 +79,20 @@ namespace Contacts
             frmAddEditContact frm = new frmAddEditContact(-1);
             frm.ShowDialog();
             _RefreshContactsList();
+        }
+
+        private void dgvAllContacts_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+           
+
+        }
+
+        private void dgvAllContacts_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            textBox1.Text = dgvAllContacts.CurrentRow.Cells[0].Value.ToString();
+            textBox2.Text = dgvAllContacts.CurrentRow.Cells[1].Value.ToString();
+            textBox3.Text = dgvAllContacts.CurrentRow.Cells[2].Value.ToString();
+
         }
     }
 }
