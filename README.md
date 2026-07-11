@@ -2,67 +2,122 @@
 
 ![C#](https://img.shields.io/badge/Language-C%23-blue)
 ![.NET Framework](https://img.shields.io/badge/Framework-.NET%20Framework%204.8-purple)
+![WinForms](https://img.shields.io/badge/UI-Windows%20Forms-green)
 ![SQL Server](https://img.shields.io/badge/Database-SQL%20Server-red)
-![Architecture](https://img.shields.io/badge/Architecture-3--Tier-green)
-![Data Access](https://img.shields.io/badge/Data%20Access-ADO.NET-orange)
+![Architecture](https://img.shields.io/badge/Architecture-3--Tier-orange)
+![ADO.NET](https://img.shields.io/badge/Data%20Access-ADO.NET-yellow)
 ![Git](https://img.shields.io/badge/Version%20Control-Git-orange)
 
-A desktop contact management application built using **C# WinForms**, **SQL Server**, and a **3-Tier Architecture**.
+A desktop contact management application built using **C# WinForms**, **.NET Framework 4.8**, **SQL Server**, and a **3-Tier Architecture**.
 
-The application allows users to manage contacts, store personal information, assign countries, and perform CRUD operations through separated Presentation, Business, and Data Access layers.
+The application allows users to manage contacts, including personal information, country selection, and profile images through a clean desktop interface.
+
+---
+
+# 📸 Application Preview
+
+## 📋 Contacts List
+
+<p align="center">
+<img src="Images/frmListContacts.png" width="900">
+</p>
+
+---
+
+## ➕ Add Contact
+
+<p align="center">
+<img src="Images/frmAddContact.png" width="900">
+</p>
+
+---
+
+## ✏️ Edit Contact
+
+<p align="center">
+<img src="Images/frmEdiContact.png" width="900">
+</p>
 
 ---
 
 # 📑 Table of Contents
 
-* [Features](#-features)
-* [Technology Stack](#-technology-stack)
-* [Architecture](#-architecture)
-* [Database](#-database)
-* [Installation](#-installation)
-* [Project Structure](#-project-structure)
-* [Notes](#-notes)
-* [Future Improvements](#-future-improvements)
-* [Contact](#-contact)
+- Features
+- Screenshots
+- Technology Stack
+- Architecture
+- Database
+- Installation
+- Project Structure
+- Notes
+- Future Improvements
+- Contact
 
 ---
 
 # 🚀 Features
 
-## 👤 Contact Management
+## 👥 Contact Management
 
-* Display all contacts in a DataGridView.
-* Select a contact to view its details.
-* Add new contacts.
-* Edit existing contacts.
-* Delete contacts with confirmation.
+Manage all contacts stored in the database.
 
-Contact information includes:
+Features
 
-* First Name
-* Last Name
-* Email
-* Phone
-* Address
-* Date of Birth
-* Country
-* Image Path
+- Display all contacts
+- Add new contacts
+- Update existing contacts
+- Delete contacts
+- Store contact images
+- Display contact details
 
 ---
 
-## 🌍 Country Support
+## 🌍 Country Management
 
-* Load countries from the database.
-* Display countries in the contact Add/Edit form.
-* Find CountryID based on selected country name.
+Each contact is linked to a country.
+
+Features
+
+- Load countries from the database
+- Select country while creating or editing contacts
 
 ---
 
-## 🖼 Image Handling
+## 🖼 Image Support
 
-* Select an image file using OpenFileDialog.
-* Store the image file path in the database.
-* Display the image using PictureBox when an image path exists.
+The application supports profile pictures.
+
+Features
+
+- Select image from local storage
+- Store image path in the database
+- Display contact image
+
+---
+
+# 🖼 Screenshots
+
+## 📋 Contacts List
+
+<p align="center">
+<img src="Images/frmListContacts.png" width="850">
+</p>
+
+---
+
+## ➕ Add Contact
+
+<p align="center">
+<img src="Images/frmAddContact.png" width="850">
+</p>
+
+---
+
+## ✏️ Edit Contact
+
+<p align="center">
+<img src="Images/frmEdiContact.png" width="850">
+</p>
 
 ---
 
@@ -75,219 +130,249 @@ Contact information includes:
 | UI | Windows Forms |
 | Database | Microsoft SQL Server |
 | Data Access | ADO.NET |
-| Data Provider | System.Data.SqlClient |
+| SQL Provider | System.Data.SqlClient |
 | Architecture | 3-Tier Architecture |
+| IDE | Visual Studio |
 | Version Control | Git & GitHub |
 
 ---
 
 # 🏛 Architecture
 
-The application follows a **3-Tier Architecture**:
+The project follows a classic **3-Tier Architecture**.
 
-```
-Presentation Layer
-        |
-        ↓
-Business Layer
-        |
-        ↓
-Data Access Layer
-        |
-        ↓
-SQL Server Database
+```text
+           +---------------------------+
+           |   Presentation Layer      |
+           | ContactsPresentationLayer |
+           +-------------+-------------+
+                         |
+                         ▼
+           +---------------------------+
+           |    Business Layer         |
+           | ContactBusinessLayer      |
+           +-------------+-------------+
+                         |
+                         ▼
+           +---------------------------+
+           |   Data Access Layer       |
+           | ContactsDataAccessLayer   |
+           +-------------+-------------+
+                         |
+                         ▼
+           +---------------------------+
+           |       SQL Server          |
+           |       ContactsDB          |
+           +---------------------------+
 ```
 
 ---
 
-## Presentation Layer
+## 🖥 Presentation Layer
 
-Project:
+Project
 
-```
+```text
 ContactsPresentationLayer
 ```
 
-Responsibilities:
+Responsibilities
 
-* Provides the Windows Forms user interface.
-* Handles user interaction.
-* Displays contact information.
+- Windows Forms interface
+- User interaction
+- Input validation
+- Display contacts
+- Manage contact forms
 
-Main forms:
+Main Forms
 
-```
+```text
 frmListContacts
 frmAddEditContact
 ```
 
 ---
 
-## Business Layer
+## ⚙️ Business Layer
 
-Project:
+Project
 
-```
+```text
 ContactBusinessLayer
 ```
 
-Responsibilities:
+Responsibilities
 
-* Contains business objects.
-* Handles contact and country operations.
+- Business logic
+- Contact validation
+- CRUD operations
+- Country management
 
-Main classes:
+Main Classes
 
-```
+```text
 clsContact
 clsCountry
 ```
 
 ---
 
-## Data Access Layer
+## 🗄 Data Access Layer
 
-Project:
+Project
 
-```
+```text
 ContactsDataAccessLayer
 ```
 
-Responsibilities:
+Responsibilities
 
-* Communicates with SQL Server.
-* Executes database operations.
-* Provides CRUD operations.
+- SQL Server communication
+- Execute CRUD operations
+- Retrieve contacts
+- Retrieve countries
+- Database connection management
 
-Main classes:
+Main Classes
 
-```
-clsContactData
+```text
+clsContactDataAccess
 clsCountryData
 clsDataAccessSettings
 ```
 
 ---
 
-# 🔄 Data Access Operations
-
-The Data Access Layer provides CRUD operations for:
-
-## Contacts
-
-* GetAllContacts
-* AddNewContact
-* UpdateContact
-* DeleteContact
-
-## Countries
-
-* GetAllCountries
-* AddNewCountry
-* UpdateCountry
-* DeleteCountry
-* FindCountry
-
----
-
 # 🗄 Database
 
-The application uses:
+The application uses
 
-```
-SQL Server Database
+```text
+Microsoft SQL Server
 ```
 
-Database name expected by the application:
+Database
 
-```
+```text
 ContactsDB
 ```
 
-Tables used:
+Main Tables
 
-```
+```text
 Contacts
 Countries
 ```
 
-Database operations are performed using:
+The application stores
 
-```
-ADO.NET
-System.Data.SqlClient
-```
-
-The repository does not include database creation or migration scripts.
-
+- Contact information
+- Country information
+- Image paths
 ---
 
 # ⚙ Installation
 
 ## Requirements
 
-Install:
+Before running the application, make sure you have:
 
-* Visual Studio
-* .NET Framework 4.8
-* Microsoft SQL Server
+- Windows
+- Visual Studio 2022 (or newer)
+- .NET Framework 4.8 Developer Pack
+- Microsoft SQL Server
+- SQL Server Management Studio (SSMS)
 
 ---
 
 ## Setup
 
-1. Create or restore the SQL Server database:
+1. Clone the repository.
 
-```
-ContactsDB
-```
-
-2. Create the required tables:
-
-```
-Contacts
-Countries
+```bash
+git clone https://github.com/Albarafahed/Contact.git
 ```
 
-3. Update the connection string in:
+2. Open the solution.
 
+```text
+Contacts.sln
 ```
+
+3. Create the database.
+
+The repository includes a SQL Server database script.
+
+```text
+Database
+└── ContactsDB.sql
+```
+
+Open the script using **SQL Server Management Studio (SSMS)** and execute it to create the **ContactsDB** database.
+
+> If your repository does **not** include a database script, remove this step and create the database manually.
+
+4. Configure the connection string.
+
+Open:
+
+```text
 ContactsDataAccessLayer
 └── clsDataAccessSettings.cs
 ```
 
-4. Open the solution in Visual Studio.
+Update the connection string to match your SQL Server instance.
 
-5. Set:
+5. Build and run the solution.
 
+---
+
+# ▶ Running the Project
+
+After completing the installation:
+
+- Build the solution.
+- Set **ContactsPresentationLayer** as the Startup Project.
+- Press **F5** (or click **Start**) to launch the application.
+
+The application starts from:
+
+```text
+Program.cs
+      │
+      ▼
+frmListContacts
 ```
-ContactsPresentationLayer
-```
-
-as the startup project.
-
-6. Build and run the application.
 
 ---
 
 # 📂 Project Structure
 
-```
+```text
 Contacts
 │
 ├── ContactsPresentationLayer
-│   ├── Program.cs
 │   ├── frmListContacts
-│   └── frmAddEditContact
+│   ├── frmAddEditContact
+│   ├── Program.cs
+│   └── App.config
 │
 ├── ContactBusinessLayer
 │   ├── clsContact
 │   └── clsCountry
 │
 ├── ContactsDataAccessLayer
-│   ├── clsContactData
+│   ├── clsContactDataAccess
 │   ├── clsCountryData
 │   └── clsDataAccessSettings
+│
+├── Database
+│   └── ContactsDB.sql
+│
+├── Images
+│   ├── frmListContacts.png
+│   ├── frmAddContact.png
+│   └── frmEdiContact.png
 │
 └── README.md
 ```
@@ -296,38 +381,129 @@ Contacts
 
 # 📝 Notes
 
-* The application is a desktop Windows Forms application.
-* Data persistence is handled through SQL Server.
-* The Data Access Layer uses ADO.NET.
-* Connection string configuration is stored in the source code.
-* No automated tests are included.
-* No database creation scripts are included.
-* No dedicated user interface exists for managing countries.
+- Desktop Windows Forms application.
+- Uses Microsoft SQL Server.
+- Built using a 3-Tier Architecture.
+- Uses ADO.NET for database access.
+- Stores contact images as file paths.
+- CRUD operations are implemented using parameterized SQL queries.
 
 ---
 
-# 🔮 Future Improvements
+# 🔒 Security Notes
 
-Possible improvements based on current limitations:
+Current implementation:
 
-* Move database configuration outside source code.
-* Add automated testing.
-* Add a logging mechanism.
-* Improve error handling.
-* Add a dedicated country management interface.
+- Uses parameterized SQL queries to reduce SQL injection risks.
+- Database connection information is stored in the Data Access Layer.
+
+Possible improvements:
+
+- Move the connection string to **App.config**.
+- Encrypt sensitive configuration values.
+- Improve exception logging.
 
 ---
 
-# 📧 Contact
+# ⚠ Known Limitations
+
+Current limitations include:
+
+- No automated tests.
+- No logging framework.
+- No installer package.
+- Connection string is stored in source code.
+- Contact images are referenced by file path only.
+- No user authentication system.
+- No UI for managing countries.
+
+---
+
+# 🚀 Future Improvements
+
+Possible future enhancements:
+
+### Features
+
+- Search contacts.
+- Filter by country.
+- Export contacts to Excel.
+- Export contacts to PDF.
+- Print contact list.
+- Import/Export CSV.
+
+---
+
+### Architecture
+
+- Implement Repository Pattern.
+- Add Dependency Injection.
+- Improve exception handling.
+
+---
+
+### Database
+
+- Add database migration scripts.
+- Include sample data.
+- Move connection string to configuration.
+
+---
+
+### Development
+
+- Unit Testing.
+- Integration Testing.
+- Logging using Serilog or NLog.
+
+---
+
+# 📷 Images
+
+Application screenshots are stored in:
+
+```text
+Images
+│
+├── frmListContacts.png
+├── frmAddContact.png
+└── frmEdiContact.png
+```
+
+---
+
+# 📚 Learning Objectives
+
+This project demonstrates practical experience with:
+
+- C#
+- Windows Forms
+- Object-Oriented Programming (OOP)
+- ADO.NET
+- SQL Server
+- CRUD Operations
+- 3-Tier Architecture
+- Desktop Application Development
+
+---
+
+# 👤 Author
 
 **Albara Fahed Alharissy**
 
-Software Engineer | C# .NET Developer
+.NET Developer
 
-LinkedIn:
+- GitHub: https://github.com/Albarafahed
+- LinkedIn: https://www.linkedin.com/in/albara-csharp-developer/
 
-https://www.linkedin.com/in/albara-csharp-developer/
+---
 
-GitHub:
+# ⭐ Support
 
-https://github.com/Albarafahed
+If you found this project useful, consider giving it a **⭐ Star** on GitHub.
+
+---
+
+# 📄 License
+
+This repository does not currently include a LICENSE file.

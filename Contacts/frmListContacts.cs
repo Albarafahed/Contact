@@ -94,5 +94,10 @@ namespace Contacts
             textBox3.Text = dgvAllContacts.CurrentRow.Cells[2].Value.ToString();
 
         }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
