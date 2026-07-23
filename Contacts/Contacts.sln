@@ -3,13 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.8.12021.73
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "01.ContactsPresentationLayer", "..\ContactsPresentationLayer\01.ContactsPresentationLayer.csproj", "{D9BEC826-684D-4E5B-AF7A-CE66A93C6969}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "_01.ContactsPresentationLayer", "..\ContactsPresentationLayer\_01.ContactsPresentationLayer.csproj", "{D9BEC826-684D-4E5B-AF7A-CE66A93C6969}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "02.ContactsServiceLayer", "..\ContactsServiceLayer\02.ContactsServiceLayer.csproj", "{353838F0-9411-4A66-9EA7-2CC23C8068C6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "_02.ContactsServiceLayer", "..\ContactsServiceLayer\_02.ContactsServiceLayer.csproj", "{353838F0-9411-4A66-9EA7-2CC23C8068C6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "03.ContactsRepositoryLayer", "..\ContactsRepositoryLayer\03.ContactsRepositoryLayer.csproj", "{EF13982A-B2A1-4748-A58C-13319374512C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "_03.ContactsRepositoryLayer", "..\ContactsRepositoryLayer\_03.ContactsRepositoryLayer.csproj", "{EF13982A-B2A1-4748-A58C-13319374512C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "04.ContactsEFCoreLayer", "..\ContactsEFCoreLayer\04.ContactsEFCoreLayer.csproj", "{CBA9A23F-BD79-4534-9102-41AACECD30E6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "_04.ContactsEFCoreLayer", "..\ContactsEFCoreLayer\_04.ContactsEFCoreLayer.csproj", "{CBA9A23F-BD79-4534-9102-41AACECD30E6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

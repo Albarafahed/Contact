@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ContactsEFCoreLayer\04.ContactsEFCoreLayer.csproj" />
+    <ProjectReference Include="..\ContactsEFCoreLayer\_04.ContactsEFCoreLayer.csproj" />
   </ItemGroup>
 
 </Project>
