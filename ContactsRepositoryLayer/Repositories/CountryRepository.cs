@@ -141,7 +141,7 @@ namespace _03.ContactsRepositoryLayer.Repositories
 
 
 
-        public async Task<bool> ExistsAsync(int id)
+        public async Task<bool> ExistsByIdAsync(int id)
         {
 
             return await _context.Countries

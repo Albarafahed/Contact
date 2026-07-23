@@ -1,8 +1,10 @@
-﻿using _03.ContactsRepositoryLayer.Interfaces;
-using ContactsSystem.Contracts.Country;
+﻿
 
 
-namespace _02.ContactsServiceLayer.Services
+using ContactsSystem.Contracts.Countries;
+using ContactsSystem.Repository.Interfaces;
+
+namespace ContactsSystem.Services.Services
 {
 
     public class CountryService
@@ -10,98 +12,32 @@ namespace _02.ContactsServiceLayer.Services
 
         private readonly ICountryRepository _countryRepository;
 
-
-
         public CountryService(ICountryRepository countryRepository)
-        {
-            _countryRepository = countryRepository;
-        }
+            => _countryRepository = countryRepository;
+       
+        public async Task<CountryDto?> GetCountryByIdAsync(int id)
+            => await _countryRepository.GetByIdAsync(id);
 
+        public async Task<CountryDto?> GetCountryByNameAsync(string name)
+            => await _countryRepository.GetByNameAsync(name);
 
+        public async Task<List<CountryDto>> GetAllCountriesAsync()
+            => await _countryRepository.GetAllAsync();
 
+        public async Task<int> AddCountryAsync(CountryDto country)
+            => await _countryRepository.AddAsync(country);
 
-        public CountryDto? GetCountryById(int id)
-        {
+        public async Task<bool> UpdateCountryAsync(CountryDto country)
+            => await _countryRepository.UpdateAsync(country);
 
-            return _countryRepository.GetById(id);
-
-        }
-
-
-
-
-        public CountryDto? GetCountryByName(string name)
-        {
-
-            return _countryRepository.GetByName(name);
-
-        }
-
-
-
-
-        public List<CountryDto> GetAllCountries()
-        {
-
-            return _countryRepository.GetAll();
-
-        }
-
-
-
-
-
-        public int AddCountry(CountryDto country)
-        {
-
-            return _countryRepository.Add(country);
-
-        }
-
-
-
-
-        public bool UpdateCountry(CountryDto country)
-        {
-
-            return _countryRepository.Update(country);
-
-        }
-
-
-
-
-
-        public bool DeleteCountry(int id)
-        {
-
-            return _countryRepository.Delete(id);
-
-        }
-
-
-
-
-
-        public bool IsCountryExist(int id)
-        {
-
-            return _countryRepository.Exists(id);
-
-        }
-
-
-
-
-
-        public bool IsCountryExist(string name)
-        {
-
-            return _countryRepository.Exists(name);
-
-        }
-
-
+        public async Task<bool> DeleteCountryAsync(int id)
+            => await _countryRepository.DeleteAsync(id);
+        public async Task<bool> IsCountryExistByIdAsync(int id)
+            => await _countryRepository.ExistsByIdAsync(id);
+       
+        public async Task<bool> IsCountryExistByNameAsync(string name)
+            => await _countryRepository.ExistsByNameAsync(name);
+       
     }
 
 }
