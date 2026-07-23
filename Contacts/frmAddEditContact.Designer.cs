@@ -1,4 +1,4 @@
-﻿namespace Contacts
+﻿namespace _01.ContactsPresentationLayer
 {
     partial class frmAddEditContact
     {

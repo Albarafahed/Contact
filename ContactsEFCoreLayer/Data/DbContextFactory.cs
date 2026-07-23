@@ -18,7 +18,7 @@ namespace _04.ContactsEFCoreLayer.Data
                 .Build();
 
 
-            string connectionString =
+            string ? connectionString =
                 configuration.GetConnectionString("DefaultConnection");
 
 

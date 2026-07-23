@@ -13,9 +13,21 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Include="..\Contacts\frmAddEditContact.cs" Link="frmAddEditContact.cs" />
+    <Compile Include="..\Contacts\frmAddEditContact.Designer.cs" Link="frmAddEditContact.Designer.cs" />
+    <Compile Include="..\Contacts\frmListContacts.cs" Link="frmListContacts.cs" />
+    <Compile Include="..\Contacts\frmListContacts.Designer.cs" Link="frmListContacts.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Content Include="appsettings.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\Contacts\frmAddEditContact.resx" Link="frmAddEditContact.resx" />
+    <EmbeddedResource Include="..\Contacts\frmListContacts.resx" Link="frmListContacts.resx" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,15 +1,6 @@
-﻿using ContactsBusinessLayer;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿
 
-namespace Contacts
+namespace _01.ContactsPresentationLayer
 {
     public partial class frmListContacts : Form
     {
@@ -20,7 +11,7 @@ namespace Contacts
 
         private void _RefreshContactsList()
         {
-            dgvAllContacts.DataSource = clsContact.GetAllContacts();
+            dgvAllContacts.DataSource = Program.ContactService?.GetAllContacts();
         }
 
        
@@ -50,7 +41,7 @@ namespace Contacts
             {
 
                 //Perform Delele and refresh
-               if( clsContact.DeleteContact((int)dgvAllContacts.CurrentRow.Cells[0].Value))
+               if( Program.ContactService?.DeleteContact((int)dgvAllContacts.CurrentRow.Cells[0].Value) == true)
                 {
                     MessageBox.Show($"Contact Deleted Successfully.{dgvAllContacts.CurrentRow.Cells[0].Value}");
                     _RefreshContactsList();

@@ -48,6 +48,18 @@ namespace _02.ContactsServiceLayer.Services
 
         }
 
+        public bool Save(Contact contact)
+        {
+            if (contact.ContactId == 0)
+            {
+                return _contactRepository.Add(contact) > 0;
+            }
+            else
+            {
+                return _contactRepository.Update(contact);
+            }
+        }
+
 
 
 

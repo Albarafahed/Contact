@@ -1,17 +1,47 @@
-namespace ContactsPresentationLayer
+using _01.ContactsPresentationLayer;
+using _02.ContactsServiceLayer.Services;
+using _03.ContactsRepositoryLayer.Repositories;
+using _04.ContactsEFCoreLayer.Data;
+
+static class Program
 {
-    internal static class Program
+
+    public static ContactService? ContactService;
+    public static CountryService? CountryService;
+
+
+    [STAThread]
+    static void Main()
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
-        [STAThread]
-        static void Main()
-        {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
-        }
+
+
+        var context = DbContextFactory.Create();
+
+
+        var contactRepository =
+            new ContactRepository(context);
+
+
+        var countryRepository =
+            new CountryRepository(context);
+
+
+
+        ContactService =
+            new ContactService(contactRepository);
+
+
+
+        CountryService =
+            new CountryService(countryRepository);
+
+
+
+        ApplicationConfiguration.Initialize();
+
+
+        Application.Run(new frmListContacts());
+
     }
+
 }
