@@ -4,10 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+	  <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
   </PropertyGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\ContactsRepositoryLayer\_03.ContactsRepositoryLayer.csproj" />
-  </ItemGroup>
 
 </Project>

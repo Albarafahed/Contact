@@ -1,15 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using ContactsSystem.EFCore.Entities;
 using Microsoft.EntityFrameworkCore;
+using System;
 
-namespace _04.ContactsEFCoreLayer.Models;
+namespace ContactsSystem.EFCore;
 
 public partial class ContactsDbContext : DbContext
 {
     public ContactsDbContext()
     {
     }
-
+   
     public ContactsDbContext(DbContextOptions<ContactsDbContext> options)
         : base(options)
     {

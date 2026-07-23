@@ -1,17 +1,23 @@
 ﻿
 
+using _02.ContactsServiceLayer.Services;
+
 namespace _01.ContactsPresentationLayer
 {
     public partial class frmListContacts : Form
     {
-        public frmListContacts()
+        private readonly ContactService _contactService;
+        private readonly CountryService _countryService;
+        public frmListContacts(ContactService contactService, CountryService countryService)
         {
             InitializeComponent();
+            _contactService = contactService;
+            _countryService = countryService;
         }
 
         private void _RefreshContactsList()
         {
-            dgvAllContacts.DataSource = Program.ContactService?.GetAllContacts();
+            dgvAllContacts.DataSource = _contactService?.GetAllContacts();
         }
 
        
@@ -25,7 +31,7 @@ namespace _01.ContactsPresentationLayer
         {
             
 
-            frmAddEditContact frm = new frmAddEditContact((int) dgvAllContacts.CurrentRow.Cells[0].Value);
+            frmAddEditContact frm = new frmAddEditContact(_countryService,_contactService,(int) dgvAllContacts.CurrentRow.Cells[0].Value);
             frm.ShowDialog();
             
             _RefreshContactsList();
@@ -35,27 +41,24 @@ namespace _01.ContactsPresentationLayer
 
         private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-           
-          if(  MessageBox.Show("Are you sure you want to delete contact [" + dgvAllContacts.CurrentRow.Cells[0] + "]","Confirm Delete",MessageBoxButtons.OKCancel)==DialogResult.OK)
+            if (dgvAllContacts.CurrentRow == null) return;
 
+            var contactId = (int)dgvAllContacts.CurrentRow.Cells[0].Value;
+
+            if (MessageBox.Show("Are you sure you want to delete contact [" + contactId + "]", "Confirm Delete", MessageBoxButtons.OKCancel) == DialogResult.OK)
             {
-
-                //Perform Delele and refresh
-               if( Program.ContactService?.DeleteContact((int)dgvAllContacts.CurrentRow.Cells[0].Value) == true)
+                if (_contactService?.DeleteContact(contactId) == true)
                 {
-                    MessageBox.Show($"Contact Deleted Successfully.{dgvAllContacts.CurrentRow.Cells[0].Value}");
+                    MessageBox.Show($"Contact Deleted Successfully. {contactId}");
                     _RefreshContactsList();
-                    
-                } 
-
-               else
+                }
+                else
+                {
                     MessageBox.Show("Contact is not deleted.");
-
+                }
             }
-          
-
         }
-       
+
 
         private void frmListContacts_Load(object sender, EventArgs e)
         {
@@ -67,7 +70,7 @@ namespace _01.ContactsPresentationLayer
 
         private void btnAddNewContact_Click(object sender, EventArgs e)
         {
-            frmAddEditContact frm = new frmAddEditContact(-1);
+            frmAddEditContact frm = new frmAddEditContact(_countryService, _contactService, -1);
             frm.ShowDialog();
             _RefreshContactsList();
         }

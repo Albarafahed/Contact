@@ -1,26 +1,27 @@
-﻿using _04.ContactsEFCoreLayer.Models;
-
-
+﻿using _02.ContactsServiceLayer.Services;
+using System.Net.NetworkInformation;
+using ContactsSystem.Contracts.Contact;
 namespace _01.ContactsPresentationLayer
 {
     public partial class frmAddEditContact : Form
     {
-
+        private readonly ContactService _contactService;
+        private readonly CountryService _countryService;
         public enum enMode { AddNew = 0, Update = 1 };
 
         private enMode _Mode;
 
         private int _ContactID;
 
-        private Contact? _Contact;
+        private ContactDT? _Contact;
 
 
-
-        public frmAddEditContact(int ContactID)
+        public frmAddEditContact(CountryService countryService, ContactService contactService, int ContactID)
         {
             InitializeComponent();
 
-
+            _countryService = countryService;
+            _contactService = contactService;
             _ContactID = ContactID;
 
 
@@ -38,7 +39,7 @@ namespace _01.ContactsPresentationLayer
         {
 
             cbCountry.DataSource =
-                Program.CountryService?.GetAllCountries();
+                 _countryService.GetAllCountries();
 
 
             cbCountry.DisplayMember = "CountryName";
@@ -56,7 +57,7 @@ namespace _01.ContactsPresentationLayer
             _FillCountriesInComboBox();
 
 
-            cbCountry.SelectedIndex = 0;
+            cbCountry.SelectedValue = 0;
 
 
 
@@ -68,7 +69,7 @@ namespace _01.ContactsPresentationLayer
                 lblMode.Text = "Add New Contact";
 
 
-                _Contact = new Contact();
+                _Contact = new ContactDT();
 
 
                 return;
@@ -81,7 +82,7 @@ namespace _01.ContactsPresentationLayer
 
 
             _Contact =
-                Program.ContactService?.GetContactById(_ContactID);
+                _contactService.GetContactById(_ContactID);
 
 
 
@@ -232,7 +233,7 @@ namespace _01.ContactsPresentationLayer
 
 
 
-            if (Program.ContactService?.Save(_Contact) == true)
+            if (_contactService.Save(_Contact) == true)
             {
 
                 MessageBox.Show(
@@ -325,7 +326,9 @@ namespace _01.ContactsPresentationLayer
 
         }
 
+        private void pnlHeader_Paint(object sender, PaintEventArgs e)
+        {
 
-
+        }
     }
 }

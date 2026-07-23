@@ -1,5 +1,9 @@
-﻿using _03.ContactsRepositoryLayer.Interfaces;
-using _04.ContactsEFCoreLayer.Models;
+﻿
+using ContactsSystem.Contracts.Countries;
+using ContactsSystem.EFCore;
+using ContactsSystem.EFCore.Entities;
+using ContactsSystem.Repository.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace _03.ContactsRepositoryLayer.Repositories
@@ -18,37 +22,72 @@ namespace _03.ContactsRepositoryLayer.Repositories
 
 
 
-        public Country? GetById(int id)
+        public async Task<CountryDto?> GetByIdAsync(int id)
         {
-            return _context.Countries
-                .FirstOrDefault(c => c.CountryId == id);
+            var countryEntity = await _context.Countries
+                .FirstOrDefaultAsync(c => c.CountryId == id);
+            if(countryEntity == null) {
+                return null!;
+            }
+            return new CountryDto
+            {
+                CountryId = countryEntity.CountryId,
+                CountryName = countryEntity.CountryName ?? string.Empty,
+                Code = countryEntity.Code ?? string.Empty,
+                PhoneCode = countryEntity.PhoneCode ?? string.Empty
+            };
         }
 
 
 
-        public Country? GetByName(string name)
+        public async Task<CountryDto?> GetByNameAsync(string name)
         {
-            return _context.Countries
-                .FirstOrDefault(c => c.CountryName == name);
+            var countryEntity = await _context.Countries
+                .FirstOrDefaultAsync(c => c.CountryName == name);
+            if(countryEntity == null) {
+                return null!;
+            }
+            return new CountryDto
+            {
+                CountryId = countryEntity.CountryId,
+                CountryName = countryEntity.CountryName ?? string.Empty,
+                Code = countryEntity.Code ?? string.Empty,
+                PhoneCode = countryEntity.PhoneCode ?? string.Empty
+            };
         }
 
 
 
-        public List<Country> GetAll()
+        public async Task<List<CountryDto>> GetAllAsync()
         {
-            return _context.Countries
+            return await _context.Countries
                 .OrderBy(c => c.CountryName)
-                .ToList();
+                .Select(c => new CountryDto
+                {
+                    CountryId = c.CountryId,
+                    CountryName = c.CountryName ?? string.Empty,
+                    Code = c.Code ?? string.Empty,
+                    PhoneCode = c.PhoneCode ?? string.Empty
+                })
+                .ToListAsync();
         }
 
 
 
-        public int Add(Country country)
+        public async Task<int> AddAsync(CountryDto country)
         {
 
-            _context.Countries.Add(country);
+            var countryEntity = new Country
+            {
+                CountryId = country.CountryId,
+                CountryName = country.CountryName,
+                Code = country.Code,
+                PhoneCode = country.PhoneCode
+            };
 
-            _context.SaveChanges();
+            _context.Countries.Add(countryEntity);
+
+            await _context.SaveChangesAsync();
 
             return country.CountryId;
 
@@ -56,51 +95,67 @@ namespace _03.ContactsRepositoryLayer.Repositories
 
 
 
-        public bool Update(Country country)
+        public async Task<bool> UpdateAsync(CountryDto country)
         {
 
-            _context.Countries.Update(country);
+            var countryEntity = new Country
+            {
+                CountryId = country.CountryId,
+                CountryName = country.CountryName,
+                Code = country.Code,
+                PhoneCode = country.PhoneCode
+            };
 
-            return _context.SaveChanges() > 0;
+            _context.Countries.Update(countryEntity);
+
+            await _context.SaveChangesAsync();
+
+            return true;
 
         }
 
 
 
-        public bool Delete(int id)
+        public async Task<bool> DeleteAsync(int id)
         {
 
-            var country = GetById(id);
+            var country = await GetByIdAsync(id);
 
 
             if (country == null)
                 return false;
 
+            var entityEntry = new Country
+            {
+                CountryId = country.CountryId,
+                CountryName = country.CountryName,
+                Code = country.Code,
+                PhoneCode = country.PhoneCode
+            };
+            _context.Countries.Remove(entityEntry);
 
-            _context.Countries.Remove(country);
 
-
-            return _context.SaveChanges() > 0;
-
-        }
-
-
-
-        public bool Exists(int id)
-        {
-
-            return _context.Countries
-                .Any(c => c.CountryId == id);
+            return await _context.SaveChangesAsync() > 0;
 
         }
 
 
 
-        public bool Exists(string name)
+        public async Task<bool> ExistsAsync(int id)
         {
 
-            return _context.Countries
-                .Any(c => c.CountryName == name);
+            return await _context.Countries
+                .AnyAsync(c => c.CountryId == id);
+
+        }
+
+
+
+        public async Task<bool> ExistsByNameAsync(string name)
+        {
+
+            return await _context.Countries
+                .AnyAsync(c => c.CountryName == name);
 
         }
 

@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	  <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ContactsRepositoryLayer\ContactsSystem.Repository.csproj" />
+    <ProjectReference Include="..\Contacts\_05.ContactsContractsLayer\ContactsSystem.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

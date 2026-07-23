@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+	<DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
   </PropertyGroup>
 
   <ItemGroup>
@@ -31,7 +32,15 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ContactsServiceLayer\_02.ContactsServiceLayer.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ContactsServiceLayer\ContactsSystem.Services.csproj" />
+    <ProjectReference Include="..\Contacts\05.ContactsDependencyInjection\ContactsSystem.Bootstrapper.csproj" />
+    <ProjectReference Include="..\Contacts\_05.ContactsContractsLayer\ContactsSystem.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

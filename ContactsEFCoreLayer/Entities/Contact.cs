@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace _04.ContactsEFCoreLayer.Models;
+namespace ContactsSystem.EFCore.Entities;
 
 public partial class Contact
 {

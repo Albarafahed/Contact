@@ -1,27 +1,12 @@
-﻿using _04.ContactsEFCoreLayer.Models;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-
+﻿using Microsoft.EntityFrameworkCore;
+using ContactsSystem.EFCore;
 
 namespace _04.ContactsEFCoreLayer.Data
 {
     public static class DbContextFactory
     {
-
-        public static ContactsDbContext Create()
+        public static ContactsDbContext Create(string connectionString)
         {
-
-            IConfiguration configuration =
-                new ConfigurationBuilder()
-                .SetBasePath(Directory.GetCurrentDirectory())
-                .AddJsonFile("appsettings.json")
-                .Build();
-
-
-            string ? connectionString =
-                configuration.GetConnectionString("DefaultConnection");
-
-
             var options =
                 new DbContextOptionsBuilder<ContactsDbContext>()
                 .UseSqlServer(connectionString)
@@ -29,8 +14,6 @@ namespace _04.ContactsEFCoreLayer.Data
 
 
             return new ContactsDbContext(options);
-
         }
-
     }
 }

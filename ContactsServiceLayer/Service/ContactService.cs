@@ -1,16 +1,12 @@
 ﻿using _03.ContactsRepositoryLayer.Interfaces;
-using _04.ContactsEFCoreLayer.Models;
-
+using ContactsSystem.Contracts.Contact;
 
 namespace _02.ContactsServiceLayer.Services
 {
-
     public class ContactService
     {
 
-
         private readonly IContactRepository _contactRepository;
-
 
 
         public ContactService(IContactRepository contactRepository)
@@ -20,56 +16,45 @@ namespace _02.ContactsServiceLayer.Services
 
 
 
-
-        public Contact? GetContactById(int id)
+        public  ContactDT GetContactById(int id)
         {
-
-            return _contactRepository.GetById(id);
+           return _contactRepository.GetById(id);
 
         }
 
 
 
-
-        public List<Contact> GetAllContacts()
+        public List<ContactDT> GetAllContacts()
         {
 
             return _contactRepository.GetAll();
+               
 
         }
 
 
 
-
-        public int AddContact(Contact contact)
+        public bool Save(ContactDT model)
         {
 
-            return _contactRepository.Add(contact);
-
-        }
-
-        public bool Save(Contact contact)
-        {
-            if (contact.ContactId == 0)
+            if (model.ContactId == 0)
             {
-                return _contactRepository.Add(contact) > 0;
+               
+
+
+                return _contactRepository.Add(model) > 0;
+
             }
             else
             {
-                return _contactRepository.Update(contact);
+
+             
+
+                return _contactRepository.Update(model);
+
             }
-        }
-
-
-
-
-        public bool UpdateContact(Contact contact)
-        {
-
-            return _contactRepository.Update(contact);
 
         }
-
 
 
 
@@ -82,7 +67,6 @@ namespace _02.ContactsServiceLayer.Services
 
 
 
-
         public bool IsContactExist(int id)
         {
 
@@ -90,8 +74,5 @@ namespace _02.ContactsServiceLayer.Services
 
         }
 
-
-
     }
-
 }

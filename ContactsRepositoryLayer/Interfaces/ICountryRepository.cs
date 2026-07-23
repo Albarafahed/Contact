@@ -1,34 +1,33 @@
-﻿using _04.ContactsEFCoreLayer.Models;
+﻿using ContactsSystem.Contracts.Countries;
 
-
-namespace _03.ContactsRepositoryLayer.Interfaces
+namespace ContactsSystem.Repository.Interfaces
 {
 
     public interface ICountryRepository
     {
 
-        Country? GetById(int id);
+        Task<CountryDto?> GetByIdAsync(int id);
 
 
-        Country? GetByName(string name);
+        Task<CountryDto?> GetByNameAsync(string name);
 
 
-        List<Country> GetAll();
+        Task<List<CountryDto>> GetAllAsync();
 
 
-        int Add(Country country);
+        Task<int> AddAsync(CountryDto country);
 
 
-        bool Update(Country country);
+        Task<bool> UpdateAsync(CountryDto country);
 
 
-        bool Delete(int id);
+        Task<bool> DeleteAsync(int id);
 
 
-        bool Exists(int id);
+        Task<bool> ExistsAsync(int id);
 
 
-        bool Exists(string name);
+        Task<bool> ExistsByNameAsync(string name);
 
     }
 

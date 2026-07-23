@@ -1,5 +1,5 @@
 ﻿using _03.ContactsRepositoryLayer.Interfaces;
-using _04.ContactsEFCoreLayer.Models;
+using ContactsSystem.Contracts.Country;
 
 
 namespace _02.ContactsServiceLayer.Services
@@ -20,7 +20,7 @@ namespace _02.ContactsServiceLayer.Services
 
 
 
-        public Country? GetCountryById(int id)
+        public CountryDto? GetCountryById(int id)
         {
 
             return _countryRepository.GetById(id);
@@ -30,7 +30,7 @@ namespace _02.ContactsServiceLayer.Services
 
 
 
-        public Country? GetCountryByName(string name)
+        public CountryDto? GetCountryByName(string name)
         {
 
             return _countryRepository.GetByName(name);
@@ -40,7 +40,7 @@ namespace _02.ContactsServiceLayer.Services
 
 
 
-        public List<Country> GetAllCountries()
+        public List<CountryDto> GetAllCountries()
         {
 
             return _countryRepository.GetAll();
@@ -51,7 +51,7 @@ namespace _02.ContactsServiceLayer.Services
 
 
 
-        public int AddCountry(Country country)
+        public int AddCountry(CountryDto country)
         {
 
             return _countryRepository.Add(country);
@@ -61,7 +61,7 @@ namespace _02.ContactsServiceLayer.Services
 
 
 
-        public bool UpdateCountry(Country country)
+        public bool UpdateCountry(CountryDto country)
         {
 
             return _countryRepository.Update(country);

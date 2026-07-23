@@ -1,47 +1,50 @@
-using _01.ContactsPresentationLayer;
 using _02.ContactsServiceLayer.Services;
-using _03.ContactsRepositoryLayer.Repositories;
-using _04.ContactsEFCoreLayer.Data;
+using _05.ContactsDependencyInjection;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
-static class Program
+namespace _01.ContactsPresentationLayer
 {
-
-    public static ContactService? ContactService;
-    public static CountryService? CountryService;
-
-
-    [STAThread]
-    static void Main()
+    internal static class Program
     {
+        public static IServiceProvider ServiceProvider { get; private set; }
 
+        [STAThread]
+        static void Main()
+        {
+            ApplicationConfiguration.Initialize();
 
-        var context = DbContextFactory.Create();
+            // Read Configuration
+            IConfiguration configuration =
+                new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json")
+                .Build();
 
+            string connectionString =
+                configuration.GetConnectionString("DefaultConnection");
 
-        var contactRepository =
-            new ContactRepository(context);
+            // Create DI Container
+            var services = new ServiceCollection();
 
+            // Register Layers (تم تسجيل الاثنين معاً)
+            services.AddContacts(connectionString);
+            services.AddCountries(connectionString);
 
-        var countryRepository =
-            new CountryRepository(context);
+            // Build Container
+            ServiceProvider =
+                services.BuildServiceProvider();
 
+            // Resolve Service
+            var contactService =
+                ServiceProvider.GetRequiredService<ContactService>();
+            var countryService =
+                ServiceProvider.GetRequiredService<CountryService>();
 
-
-        ContactService =
-            new ContactService(contactRepository);
-
-
-
-        CountryService =
-            new CountryService(countryRepository);
-
-
-
-        ApplicationConfiguration.Initialize();
-
-
-        Application.Run(new frmListContacts());
-
+            // Open Form
+            Application.Run(
+                new frmListContacts(contactService, countryService)
+            );
+        }
     }
-
 }

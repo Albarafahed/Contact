@@ -1,19 +1,19 @@
-﻿using _04.ContactsEFCoreLayer.Models;
+﻿using ContactsSystem.Contracts.Contacts;
 
-namespace _03.ContactsRepositoryLayer.Interfaces
+namespace ContactsSystem.Repository.Interfaces
 {
     public interface IContactRepository
     {
-        Contact? GetById(int id);
+      Task<ContactDto> GetByIdAsync(int id);
 
-        List<Contact> GetAll();
+        Task<List<ContactDto>> GetAllAsync();
 
-        int Add(Contact contact);
+        Task<int> AddAsync(ContactDto contact);
 
-        bool Update(Contact contact);
+        Task<bool> UpdateAsync(ContactDto contact);
 
-        bool Delete(int id);
+        Task<bool> DeleteAsync(int id);
 
-        bool Exists(int id);
+        Task<bool> ExistsAsync(int id);
     }
 }
