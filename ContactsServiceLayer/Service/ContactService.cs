@@ -1,8 +1,11 @@
-﻿using _03.ContactsRepositoryLayer.Interfaces;
-using ContactsSystem.Contracts.Contact;
+﻿
 
-namespace _02.ContactsServiceLayer.Services
+using ContactsSystem.Contracts.Contacts;
+using ContactsSystem.Repository.Interfaces;
+
+namespace ContactsSystem.Services.Services
 {
+
     public class ContactService
     {
 
@@ -10,69 +13,45 @@ namespace _02.ContactsServiceLayer.Services
 
 
         public ContactService(IContactRepository contactRepository)
-        {
-            _contactRepository = contactRepository;
-        }
+            => _contactRepository = contactRepository;
 
 
-
-        public  ContactDT GetContactById(int id)
-        {
-           return _contactRepository.GetById(id);
-
-        }
+        public async Task<ContactDto> GetContactByIdAsync(int id)
+            => await _contactRepository.GetByIdAsync(id);
 
 
+        public async Task<List<ContactDto>> GetAllContactsAsync() 
+            => await _contactRepository.GetAllAsync();
 
-        public List<ContactDT> GetAllContacts()
-        {
-
-            return _contactRepository.GetAll();
-               
-
-        }
-
-
-
-        public bool Save(ContactDT model)
+        public async Task<bool> SaveAsync(ContactDto model)
         {
 
             if (model.ContactId == 0)
             {
-               
 
 
-                return _contactRepository.Add(model) > 0;
+
+                return await _contactRepository.AddAsync(model) > 0;
 
             }
             else
             {
 
-             
 
-                return _contactRepository.Update(model);
+
+                return await _contactRepository.UpdateAsync(model);
 
             }
 
         }
 
+        public async Task<bool> DeleteContactAsync(int id)
+            => await _contactRepository.DeleteAsync(id);
 
 
-        public bool DeleteContact(int id)
-        {
-
-            return _contactRepository.Delete(id);
-
-        }
-
-
-
-        public bool IsContactExist(int id)
-        {
-
-            return _contactRepository.Exists(id);
-
-        }
+        public async Task<bool> IsContactExistAsync(int id) 
+            => await _contactRepository.ExistsAsync(id);
+       
 
     }
 }
