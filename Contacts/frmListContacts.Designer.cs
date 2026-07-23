@@ -1,4 +1,4 @@
-﻿namespace _01.ContactsPresentationLayer
+﻿namespace ContactsSystem.Presentation.WinForms
 {
     partial class frmListContacts
     {

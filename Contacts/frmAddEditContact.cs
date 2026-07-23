@@ -1,7 +1,7 @@
 ﻿using _02.ContactsServiceLayer.Services;
 using System.Net.NetworkInformation;
 using ContactsSystem.Contracts.Contact;
-namespace _01.ContactsPresentationLayer
+namespace ContactsSystem.Presentation.WinForms
 {
     public partial class frmAddEditContact : Form
     {

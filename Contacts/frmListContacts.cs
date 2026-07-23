@@ -1,18 +1,15 @@
 ﻿
+using ContactsSystem.Services.Services;
 
-using _02.ContactsServiceLayer.Services;
-
-namespace _01.ContactsPresentationLayer
+namespace ContactsSystem.Presentation.WinForms
 {
     public partial class frmListContacts : Form
     {
         private readonly ContactService _contactService;
-        private readonly CountryService _countryService;
-        public frmListContacts(ContactService contactService, CountryService countryService)
+        public frmListContacts(ContactService contactService)
         {
             InitializeComponent();
             _contactService = contactService;
-            _countryService = countryService;
         }
 
         private void _RefreshContactsList()
@@ -31,7 +28,7 @@ namespace _01.ContactsPresentationLayer
         {
             
 
-            frmAddEditContact frm = new frmAddEditContact(_countryService,_contactService,(int) dgvAllContacts.CurrentRow.Cells[0].Value);
+            frmAddEditContact frm = new frmAddEditContact((int) dgvAllContacts.CurrentRow.Cells[0].Value);
             frm.ShowDialog();
             
             _RefreshContactsList();
@@ -70,7 +67,7 @@ namespace _01.ContactsPresentationLayer
 
         private void btnAddNewContact_Click(object sender, EventArgs e)
         {
-            frmAddEditContact frm = new frmAddEditContact(_countryService, _contactService, -1);
+            frmAddEditContact frm = new frmAddEditContact();
             frm.ShowDialog();
             _RefreshContactsList();
         }

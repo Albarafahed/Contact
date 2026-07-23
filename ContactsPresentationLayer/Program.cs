@@ -1,50 +1,60 @@
-using _02.ContactsServiceLayer.Services;
-using _05.ContactsDependencyInjection;
+using ContactsSystem.Bootstrapper;
+using ContactsSystem.Presentation.WinForms;
+using ContactsSystem.Presentation.WinForms.Navigation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace _01.ContactsPresentationLayer
+namespace ContactsSystem.Presentation
 {
     internal static class Program
     {
-        public static IServiceProvider ServiceProvider { get; private set; }
-
         [STAThread]
         static void Main()
         {
             ApplicationConfiguration.Initialize();
 
-            // Read Configuration
+
             IConfiguration configuration =
                 new ConfigurationBuilder()
-                .SetBasePath(Directory.GetCurrentDirectory())
-                .AddJsonFile("appsettings.json")
+                .SetBasePath(AppContext.BaseDirectory)
+                .AddJsonFile(
+                    "appsettings.json",
+                    optional: false,
+                    reloadOnChange: true)
                 .Build();
 
-            string connectionString =
-                configuration.GetConnectionString("DefaultConnection");
 
-            // Create DI Container
+
             var services = new ServiceCollection();
 
-            // Register Layers (تم تسجيل الاثنين معاً)
-            services.AddContacts(connectionString);
-            services.AddCountries(connectionString);
 
-            // Build Container
-            ServiceProvider =
-                services.BuildServiceProvider();
+            // Configuration
+            services.AddSingleton<IConfiguration>(configuration);
 
-            // Resolve Service
-            var contactService =
-                ServiceProvider.GetRequiredService<ContactService>();
-            var countryService =
-                ServiceProvider.GetRequiredService<CountryService>();
 
-            // Open Form
+
+            // EF Core + Repository + Services
+            services.AddContactsSystem(configuration);
+
+
+
+            // Forms + Navigation
+            services.AddPresentation();
+
+
+
+            using ServiceProvider provider =
+                services.BuildServiceProvider(
+                    new ServiceProviderOptions
+                    {
+                        ValidateOnBuild = true,
+                        ValidateScopes = true
+                    });
+
+
+
             Application.Run(
-                new frmListContacts(contactService, countryService)
-            );
+                provider.GetRequiredService<frmListContacts>());
         }
     }
 }
