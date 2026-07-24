@@ -1,4 +1,4 @@
-﻿
+﻿using ContactsSystem.Presentation.WinForms.Navigation;
 using ContactsSystem.Services.Services;
 
 namespace ContactsSystem.Presentation.WinForms
@@ -6,89 +6,95 @@ namespace ContactsSystem.Presentation.WinForms
     public partial class frmListContacts : Form
     {
         private readonly ContactService _contactService;
-        public frmListContacts(ContactService contactService)
+        private readonly IFormNavigator _navigator;
+
+        public frmListContacts(
+            ContactService contactService,
+            IFormNavigator navigator)
         {
             InitializeComponent();
+
             _contactService = contactService;
+            _navigator = navigator;
         }
 
-        private void _RefreshContactsList()
+        private async Task RefreshContactsListAsync()
         {
-            dgvAllContacts.DataSource = _contactService?.GetAllContacts();
+            dgvAllContacts.DataSource =
+                await _contactService.GetAllContactsAsync();
         }
 
-       
-
-        private void dgvAllContacts_CellContentDoubleClick(object sender, DataGridViewCellEventArgs e)
+        private async void frmListContacts_Load(object sender, EventArgs e)
         {
-          //  MessageBox.Show(dgvAllContacts.CurrentRow.Cells[0].Value.ToString());
+            await RefreshContactsListAsync();
         }
 
-        private void editToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void btnAddNewContact_Click(object sender, EventArgs e)
         {
-            
+            _navigator.ShowDialog<frmAddEditContact>(-1);
 
-            frmAddEditContact frm = new frmAddEditContact((int) dgvAllContacts.CurrentRow.Cells[0].Value);
-            frm.ShowDialog();
-            
-            _RefreshContactsList();
-
-
+            await RefreshContactsListAsync();
         }
 
-        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void editToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (dgvAllContacts.CurrentRow == null) return;
+            if (dgvAllContacts.CurrentRow == null)
+                return;
 
-            var contactId = (int)dgvAllContacts.CurrentRow.Cells[0].Value;
+            int contactId =
+                (int)dgvAllContacts.CurrentRow.Cells[0].Value;
 
-            if (MessageBox.Show("Are you sure you want to delete contact [" + contactId + "]", "Confirm Delete", MessageBoxButtons.OKCancel) == DialogResult.OK)
+            _navigator.ShowDialog<frmAddEditContact>(contactId);
+
+            await RefreshContactsListAsync();
+        }
+
+        private async void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (dgvAllContacts.CurrentRow == null)
+                return;
+
+            int contactId =
+                (int)dgvAllContacts.CurrentRow.Cells[0].Value;
+
+            if (MessageBox.Show(
+                $"Are you sure you want to delete contact [{contactId}]?",
+                "Confirm Delete",
+                MessageBoxButtons.OKCancel,
+                MessageBoxIcon.Question) != DialogResult.OK)
             {
-                if (_contactService?.DeleteContact(contactId) == true)
-                {
-                    MessageBox.Show($"Contact Deleted Successfully. {contactId}");
-                    _RefreshContactsList();
-                }
-                else
-                {
-                    MessageBox.Show("Contact is not deleted.");
-                }
+                return;
             }
-        }
 
+            bool deleted =
+                await _contactService.DeleteContactAsync(contactId);
 
-        private void frmListContacts_Load(object sender, EventArgs e)
-        {
+            if (deleted)
+            {
+                MessageBox.Show("Contact deleted successfully.");
 
-            _RefreshContactsList();
-
-
-        }
-
-        private void btnAddNewContact_Click(object sender, EventArgs e)
-        {
-            frmAddEditContact frm = new frmAddEditContact();
-            frm.ShowDialog();
-            _RefreshContactsList();
-        }
-
-        private void dgvAllContacts_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-           
-
+                await RefreshContactsListAsync();
+            }
+            else
+            {
+                MessageBox.Show("Contact was not deleted.");
+            }
         }
 
         private void dgvAllContacts_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            textBox1.Text = dgvAllContacts.CurrentRow.Cells[0].Value.ToString();
-            textBox2.Text = dgvAllContacts.CurrentRow.Cells[1].Value.ToString();
-            textBox3.Text = dgvAllContacts.CurrentRow.Cells[2].Value.ToString();
+            if (dgvAllContacts.CurrentRow == null)
+                return;
 
+            textBox1.Text =
+                dgvAllContacts.CurrentRow.Cells[0].Value?.ToString();
+
+            textBox2.Text =
+                dgvAllContacts.CurrentRow.Cells[1].Value?.ToString();
+
+            textBox3.Text =
+                dgvAllContacts.CurrentRow.Cells[2].Value?.ToString();
         }
 
-        private void textBox2_TextChanged(object sender, EventArgs e)
-        {
-
-        }
     }
 }
