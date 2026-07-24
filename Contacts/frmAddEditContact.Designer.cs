@@ -71,7 +71,6 @@
             pnlHeader.Name = "pnlHeader";
             pnlHeader.Size = new Size(660, 68);
             pnlHeader.TabIndex = 0;
-            pnlHeader.Paint += pnlHeader_Paint;
             // 
             // lblMode
             // 
@@ -387,7 +386,7 @@
             Name = "frmAddEditContact";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Add/Edit Contact";
-            Load += frmContact_Load;
+            Load += frmAddEditContact_Load;
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             pnlPhoto.ResumeLayout(false);

@@ -1,45 +1,51 @@
-﻿using _02.ContactsServiceLayer.Services;
-using System.Net.NetworkInformation;
-using ContactsSystem.Contracts.Contact;
+﻿using ContactsSystem.Contracts.Contacts;
+using ContactsSystem.Services.Services;
+
 namespace ContactsSystem.Presentation.WinForms
 {
     public partial class frmAddEditContact : Form
     {
+
         private readonly ContactService _contactService;
         private readonly CountryService _countryService;
-        public enum enMode { AddNew = 0, Update = 1 };
-
-        private enMode _Mode;
-
-        private int _ContactID;
-
-        private ContactDT? _Contact;
-
-
-        public frmAddEditContact(CountryService countryService, ContactService contactService, int ContactID)
+        public enum enMode
         {
-            InitializeComponent();
-
-            _countryService = countryService;
-            _contactService = contactService;
-            _ContactID = ContactID;
-
-
-            if (_ContactID == -1)
-                _Mode = enMode.AddNew;
-            else
-                _Mode = enMode.Update;
-
+            AddNew = 0,
+            Update = 1
         }
 
 
+        private enMode _mode;
+
+        private int _contactId;
+
+        private ContactDto? _contact;
+
+        public frmAddEditContact(
+            CountryService countryService,
+            ContactService contactService,
+            int contactId = -1)
+        {
+            InitializeComponent();
 
 
-        private void _FillCountriesInComboBox()
+            _countryService = countryService;
+            _contactService = contactService;
+
+
+            _contactId = contactId;
+
+
+            _mode = contactId == -1
+                ? enMode.AddNew
+                : enMode.Update;
+        }
+
+        private async Task FillCountriesAsync()
         {
 
             cbCountry.DataSource =
-                 _countryService.GetAllCountries();
+                await _countryService.GetAllCountriesAsync();
 
 
             cbCountry.DisplayMember = "CountryName";
@@ -48,276 +54,228 @@ namespace ContactsSystem.Presentation.WinForms
 
         }
 
-
-
-
-        private void _LoadData()
+        private async Task LoadDataAsync()
         {
 
-            _FillCountriesInComboBox();
-
-
-            cbCountry.SelectedValue = 0;
+            await FillCountriesAsync();
 
 
 
-            // Add New
-
-            if (_Mode == enMode.AddNew)
+            if (_mode == enMode.AddNew)
             {
 
                 lblMode.Text = "Add New Contact";
 
 
-                _Contact = new ContactDT();
+                _contact = new ContactDto();
 
 
                 return;
-
             }
 
 
 
-            // Update
 
-
-            _Contact =
-                _contactService.GetContactById(_ContactID);
+            _contact =
+                await _contactService.GetContactByIdAsync(_contactId);
 
 
 
-            if (_Contact == null)
+            if (_contact == null)
             {
 
                 MessageBox.Show(
-                    "This form will be closed because no Contact with ID = "
-                    + _ContactID);
+                    $"Contact with ID {_contactId} was not found.");
 
-
-                this.Close();
+                Close();
 
                 return;
-
             }
 
 
 
 
             lblMode.Text =
-                "Edit Contact ID = " + _ContactID;
+                $"Edit Contact ID = {_contactId}";
 
 
             lblContactID.Text =
-                _ContactID.ToString();
+                _contact.ContactId.ToString();
 
 
 
             txtFirstName.Text =
-                _Contact.FirstName;
+                _contact.FirstName;
 
 
             txtLastName.Text =
-                _Contact.LastName;
+                _contact.LastName;
 
 
             txtEmail.Text =
-                _Contact.Email;
+                _contact.Email;
 
 
             txtPhone.Text =
-                _Contact.Phone;
+                _contact.Phone;
 
 
             txtAddress.Text =
-                _Contact.Address;
+                _contact.Address;
+
 
 
             dtpDateOfBirth.Value =
-                _Contact.DateOfBirth;
-
-
-
-            if (!string.IsNullOrEmpty(_Contact.ImagePath))
-            {
-
-                pictureBox1.Load(_Contact.ImagePath);
-
-            }
-
-
-
-            llRemoveImage.Visible =
-                !string.IsNullOrEmpty(_Contact.ImagePath);
+                _contact.DateOfBirth;
 
 
 
             cbCountry.SelectedValue =
-                _Contact.CountryId;
+                _contact.CountryId;
 
+
+
+            if (!string.IsNullOrEmpty(_contact.ImagePath))
+            {
+                pictureBox1.ImageLocation =
+                    _contact.ImagePath;
+            }
+
+
+            llRemoveImage.Visible =
+                !string.IsNullOrEmpty(_contact.ImagePath);
 
         }
 
-
-
-
-
-        private void frmContact_Load(object sender, EventArgs e)
+        private async void frmAddEditContact_Load(
+            object sender,
+            EventArgs e)
         {
-
-            _LoadData();
-
+            await LoadDataAsync();
         }
 
-
-
-
-
-
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(
+            object sender,
+            EventArgs e)
         {
 
-            if (_Contact == null)
+            if (_contact == null)
             {
                 MessageBox.Show("Contact is not loaded.");
                 return;
             }
 
+
+
             if (cbCountry.SelectedValue == null)
             {
-                MessageBox.Show("Please select a country.");
+                MessageBox.Show("Please select country.");
                 return;
             }
 
-            _Contact.FirstName =
+
+
+            _contact.FirstName =
                 txtFirstName.Text;
 
 
-            _Contact.LastName =
+            _contact.LastName =
                 txtLastName.Text;
 
 
-            _Contact.Email =
+            _contact.Email =
                 txtEmail.Text;
 
 
-            _Contact.Phone =
+            _contact.Phone =
                 txtPhone.Text;
 
 
-            _Contact.Address =
+            _contact.Address =
                 txtAddress.Text;
 
 
 
-            _Contact.DateOfBirth =
+            _contact.DateOfBirth =
                 dtpDateOfBirth.Value;
 
 
 
-            _Contact.CountryId =
+            _contact.CountryId =
                 (int)cbCountry.SelectedValue;
 
 
 
-
-            if (pictureBox1.ImageLocation != null)
-
-                _Contact.ImagePath =
-                    pictureBox1.ImageLocation;
-
-            else
-
-                _Contact.ImagePath = "";
+            _contact.ImagePath =
+                pictureBox1.ImageLocation ?? "";
 
 
-
-
-
-            if (_contactService.Save(_Contact) == true)
+            if (await _contactService.SaveAsync(_contact))
             {
 
                 MessageBox.Show(
                     "Data Saved Successfully.");
 
+
+
+                _mode = enMode.Update;
+
+
+                _contactId =
+                    _contact.ContactId;
+
+
+
+                lblMode.Text =
+                    $"Edit Contact ID = {_contact.ContactId}";
+
+
+                lblContactID.Text =
+                    _contact.ContactId.ToString();
+
             }
             else
             {
 
                 MessageBox.Show(
-                    "Error: Data Is not Saved Successfully.");
+                    "Data was not saved.");
 
             }
 
-
-
-
-
-            _Mode = enMode.Update;
-
-
-            _ContactID = _Contact.ContactId;
-
-
-            lblMode.Text =
-                "Edit Contact ID = " + _Contact.ContactId;
-
-
-            lblContactID.Text =
-                _Contact.ContactId.ToString();
-
-
         }
 
-
-
-
-
-
-
-        private void btnClose_Click(object sender, EventArgs e)
+        private void btnClose_Click(
+            object sender,
+            EventArgs e)
         {
-
-            this.Close();
-
+            Close();
         }
 
-
-
-
-
-
-
-        private void llOpenFileDialog_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        private void llOpenFileDialog_LinkClicked(
+            object sender,
+            LinkLabelLinkClickedEventArgs e)
         {
 
             openFileDialog1.Filter =
                 "Image Files|*.jpg;*.jpeg;*.png;*.gif;*.bmp";
 
 
-            openFileDialog1.FilterIndex = 1;
-
-
-            openFileDialog1.RestoreDirectory = true;
-
-
-
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
 
-                pictureBox1.Load(openFileDialog1.FileName);
+                pictureBox1.ImageLocation =
+                    openFileDialog1.FileName;
+
+
+                llRemoveImage.Visible = true;
 
             }
-
 
         }
 
 
-
-
-
-
-
-        private void llRemoveImage_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        private void llRemoveImage_LinkClicked(object sender,
+            LinkLabelLinkClickedEventArgs e)
         {
 
             pictureBox1.ImageLocation = null;
@@ -326,9 +284,5 @@ namespace ContactsSystem.Presentation.WinForms
 
         }
 
-        private void pnlHeader_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
     }
 }
