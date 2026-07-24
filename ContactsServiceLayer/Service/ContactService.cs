@@ -2,6 +2,7 @@
 
 using ContactsSystem.Contracts.Contacts;
 using ContactsSystem.Repository.Interfaces;
+using System.Net.NetworkInformation;
 
 namespace ContactsSystem.Services.Services
 {
@@ -29,9 +30,9 @@ namespace ContactsSystem.Services.Services
             if (model.ContactId == 0)
             {
 
+                 model.ContactId = await _contactRepository.AddAsync(model);
 
-
-                return await _contactRepository.AddAsync(model) > 0;
+                return model.ContactId > 0;
 
             }
             else
