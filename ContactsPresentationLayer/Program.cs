@@ -4,6 +4,7 @@ using ContactsSystem.Presentation.WinForms.Navigation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
+
 namespace ContactsSystem.Presentation
 {
     internal static class Program
@@ -14,6 +15,8 @@ namespace ContactsSystem.Presentation
             ApplicationConfiguration.Initialize();
 
 
+
+            // قراءة appsettings.json
             IConfiguration configuration =
                 new ConfigurationBuilder()
                 .SetBasePath(AppContext.BaseDirectory)
@@ -25,11 +28,16 @@ namespace ContactsSystem.Presentation
 
 
 
+
+            // إنشاء DI Container
             var services = new ServiceCollection();
+
+
 
 
             // Configuration
             services.AddSingleton<IConfiguration>(configuration);
+
 
 
 
@@ -38,11 +46,20 @@ namespace ContactsSystem.Presentation
 
 
 
-            // Forms + Navigation
+
+            // تسجيل جميع Forms
             services.AddPresentation();
 
 
 
+
+            // مهم: Scoped وليس Singleton
+            services.AddScoped<IFormNavigator, FormNavigator>();
+
+
+
+
+            // بناء الـ Provider
             using ServiceProvider provider =
                 services.BuildServiceProvider(
                     new ServiceProviderOptions
@@ -53,8 +70,25 @@ namespace ContactsSystem.Presentation
 
 
 
-            Application.Run(
-                provider.GetRequiredService<frmListContacts>());
+
+            // إنشاء Scope رئيسي للتطبيق
+            using IServiceScope scope =
+                provider.CreateScope();
+
+
+
+
+            // جلب الفورم الرئيسي من نفس الـ Scope
+            var mainForm =
+                scope.ServiceProvider
+                     .GetRequiredService<frmListContacts>();
+
+
+
+
+            // تشغيل التطبيق
+            Application.Run(mainForm);
+
         }
     }
 }
