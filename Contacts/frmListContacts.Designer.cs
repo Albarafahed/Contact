@@ -124,8 +124,6 @@
             this.dgvAllContacts.Size = new System.Drawing.Size(1217, 325);
             this.dgvAllContacts.TabIndex = 0;
             this.dgvAllContacts.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllContacts_CellClick);
-            this.dgvAllContacts.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllContacts_CellContentClick);
-            this.dgvAllContacts.CellContentDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvAllContacts_CellContentDoubleClick);
             // 
             // contextMenuStrip1
             // 
@@ -203,7 +201,6 @@
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(220, 29);
             this.textBox2.TabIndex = 4;
-            this.textBox2.TextChanged += new System.EventHandler(this.textBox2_TextChanged);
             // 
             // lblSearchPhone
             // 
