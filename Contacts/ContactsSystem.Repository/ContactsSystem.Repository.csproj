@@ -12,8 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ContactsEFCoreLayer\ContactsSystem.EFCore.csproj" />
-    <ProjectReference Include="..\Contacts\_05.ContactsContractsLayer\ContactsSystem.Contracts.csproj" />
+    <ProjectReference Include="..\ContactsSystem.EFCore\ContactsSystem.EFCore.csproj" />
+    <ProjectReference Include="..\ContactsSystem.Contracts\ContactsSystem.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

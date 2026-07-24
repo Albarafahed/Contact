@@ -8,8 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ContactsRepositoryLayer\ContactsSystem.Repository.csproj" />
-    <ProjectReference Include="..\Contacts\_05.ContactsContractsLayer\ContactsSystem.Contracts.csproj" />
+    <ProjectReference Include="..\ContactsSystem.Repository\ContactsSystem.Repository.csproj" />
+    <ProjectReference Include="..\ContactsSystem.Contracts\ContactsSystem.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

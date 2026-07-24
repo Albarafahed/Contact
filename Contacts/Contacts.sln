@@ -3,17 +3,17 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.8.12021.73
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactsSystem.Presentation.WinForms", "..\ContactsPresentationLayer\ContactsSystem.Presentation.WinForms.csproj", "{D9BEC826-684D-4E5B-AF7A-CE66A93C6969}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactsSystem.Presentation.WinForms", "ContactsSystem.Presentation.WinForms\ContactsSystem.Presentation.WinForms.csproj", "{D9BEC826-684D-4E5B-AF7A-CE66A93C6969}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactsSystem.Services", "..\ContactsServiceLayer\ContactsSystem.Services.csproj", "{353838F0-9411-4A66-9EA7-2CC23C8068C6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactsSystem.Services", "ContactsSystem.Services\ContactsSystem.Services.csproj", "{353838F0-9411-4A66-9EA7-2CC23C8068C6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactsSystem.Repository", "..\ContactsRepositoryLayer\ContactsSystem.Repository.csproj", "{EF13982A-B2A1-4748-A58C-13319374512C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactsSystem.Repository", "ContactsSystem.Repository\ContactsSystem.Repository.csproj", "{EF13982A-B2A1-4748-A58C-13319374512C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactsSystem.EFCore", "..\ContactsEFCoreLayer\ContactsSystem.EFCore.csproj", "{CBA9A23F-BD79-4534-9102-41AACECD30E6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactsSystem.EFCore", "ContactsSystem.EFCore\ContactsSystem.EFCore.csproj", "{CBA9A23F-BD79-4534-9102-41AACECD30E6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactsSystem.Contracts", "_05.ContactsContractsLayer\ContactsSystem.Contracts.csproj", "{404D50B8-37D3-4D97-8B38-473B66C57DF9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactsSystem.Contracts", "ContactsSystem.Contracts\ContactsSystem.Contracts.csproj", "{404D50B8-37D3-4D97-8B38-473B66C57DF9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactsSystem.Bootstrapper", "05.ContactsDependencyInjection\ContactsSystem.Bootstrapper.csproj", "{D756B18B-60FF-42EF-A06C-2ABB7413E62B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ContactsSystem.Bootstrapper", "ContactsSystem.Bootstrapper\ContactsSystem.Bootstrapper.csproj", "{D756B18B-60FF-42EF-A06C-2ABB7413E62B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

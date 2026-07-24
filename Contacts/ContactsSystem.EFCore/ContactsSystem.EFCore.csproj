@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Contacts\_05.ContactsContractsLayer\ContactsSystem.Contracts.csproj" />
+    <ProjectReference Include="..\ContactsSystem.Contracts\ContactsSystem.Contracts.csproj" />
   </ItemGroup>
 
 </Project>
