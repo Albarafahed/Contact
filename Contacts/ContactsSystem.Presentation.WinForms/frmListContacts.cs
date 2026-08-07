@@ -1,27 +1,35 @@
-﻿using ContactsSystem.Presentation.WinForms.Navigation;
+﻿#pragma warning disable IDE1006
+using ContactsSystem.Presentation.WinForms.Navigation;
 using ContactsSystem.Services.Services;
-
+using Microsoft.Extensions.DependencyInjection;
 namespace ContactsSystem.Presentation.WinForms
 {
     public partial class frmListContacts : Form
     {
-        private readonly ContactService _contactService;
+        private readonly IServiceScopeFactory _scopeFactory;
         private readonly IFormNavigator _navigator;
 
         public frmListContacts(
-            ContactService contactService,
-            IFormNavigator navigator)
+      IServiceScopeFactory scopeFactory,
+      IFormNavigator navigator)
         {
             InitializeComponent();
 
-            _contactService = contactService;
+            _scopeFactory = scopeFactory;
             _navigator = navigator;
         }
 
         private async Task RefreshContactsListAsync()
         {
+            using IServiceScope scope =
+                _scopeFactory.CreateScope();
+
+            var contactService =
+                scope.ServiceProvider
+                    .GetRequiredService<ContactService>();
+
             dgvAllContacts.DataSource =
-                await _contactService.GetAllContactsAsync();
+                await contactService.GetAllContactsAsync();
         }
 
         private async void frmListContacts_Load(object sender, EventArgs e)
@@ -66,8 +74,19 @@ namespace ContactsSystem.Presentation.WinForms
                 return;
             }
 
-            bool deleted =
-                await _contactService.DeleteContactAsync(contactId);
+            bool deleted;
+
+            using (IServiceScope scope =
+                   _scopeFactory.CreateScope())
+            {
+                var contactService =
+                    scope.ServiceProvider
+                        .GetRequiredService<ContactService>();
+
+                deleted =
+                    await contactService
+                        .DeleteContactAsync(contactId);
+            }
 
             if (deleted)
             {

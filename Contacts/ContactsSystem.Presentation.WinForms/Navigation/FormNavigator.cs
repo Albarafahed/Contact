@@ -4,25 +4,23 @@ namespace ContactsSystem.Presentation.WinForms.Navigation;
 
 public class FormNavigator : IFormNavigator
 {
-    private readonly IServiceProvider _serviceProvider;
+    private readonly IServiceScopeFactory _scopeFactory;
 
-    public FormNavigator(IServiceProvider serviceProvider)
+    public FormNavigator(IServiceScopeFactory scopeFactory)
     {
-        _serviceProvider = serviceProvider;
-    }
-
-    public TForm Create<TForm>(params object[] parameters)
-        where TForm : Form
-    {
-        return ActivatorUtilities.CreateInstance<TForm>(
-            _serviceProvider,
-            parameters);
+        _scopeFactory = scopeFactory;
     }
 
     public void ShowDialog<TForm>(params object[] parameters)
         where TForm : Form
     {
-        using TForm form = Create<TForm>(parameters);
+        using IServiceScope scope =
+            _scopeFactory.CreateScope();
+
+        TForm form =
+            ActivatorUtilities.CreateInstance<TForm>(
+                scope.ServiceProvider,
+                parameters);
 
         form.ShowDialog();
     }
@@ -30,7 +28,18 @@ public class FormNavigator : IFormNavigator
     public void Show<TForm>(params object[] parameters)
         where TForm : Form
     {
-        TForm form = Create<TForm>(parameters);
+        IServiceScope scope =
+            _scopeFactory.CreateScope();
+
+        TForm form =
+            ActivatorUtilities.CreateInstance<TForm>(
+                scope.ServiceProvider,
+                parameters);
+
+        form.FormClosed += (_, _) =>
+        {
+            scope.Dispose();
+        };
 
         form.Show();
     }

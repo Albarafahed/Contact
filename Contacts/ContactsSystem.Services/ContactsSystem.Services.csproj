@@ -10,6 +10,7 @@
   <ItemGroup>
     <ProjectReference Include="..\ContactsSystem.Repository\ContactsSystem.Repository.csproj" />
     <ProjectReference Include="..\ContactsSystem.Contracts\ContactsSystem.Contracts.csproj" />
+    <ProjectReference Include="..\ContactsSystem.EFCore\ContactsSystem.EFCore.csproj" />
   </ItemGroup>
 
 </Project>

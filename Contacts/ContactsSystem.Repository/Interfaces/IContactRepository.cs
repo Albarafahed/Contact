@@ -1,14 +1,15 @@
 ﻿using ContactsSystem.Contracts.Contacts;
+using ContactsSystem.EFCore.Entities;
 
 namespace ContactsSystem.Repository.Interfaces
 {
     public interface IContactRepository
     {
-      Task<ContactDto> GetByIdAsync(int id);
+      Task<ContactDto?> GetByIdAsync(int id);
 
         Task<List<ContactDto>> GetAllAsync();
 
-        Task<int> AddAsync(ContactDto contact);
+        Task<Contact> AddAsync(ContactDto contact);
 
         Task<bool> UpdateAsync(ContactDto contact);
 

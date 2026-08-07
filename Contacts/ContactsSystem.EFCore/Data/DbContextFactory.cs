@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ContactsSystem.EFCore;
 
-namespace _04.ContactsEFCoreLayer.Data
+namespace ContactsSystem.EFCore.Data
 {
     public static class DbContextFactory
     {

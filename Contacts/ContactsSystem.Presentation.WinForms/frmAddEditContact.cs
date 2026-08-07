@@ -1,13 +1,13 @@
 ﻿using ContactsSystem.Contracts.Contacts;
 using ContactsSystem.Services.Services;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace ContactsSystem.Presentation.WinForms
 {
     public partial class frmAddEditContact : Form
     {
+        private readonly IServiceScopeFactory _scopeFactory;
 
-        private readonly ContactService _contactService;
-        private readonly CountryService _countryService;
         public enum enMode
         {
             AddNew = 0,
@@ -22,68 +22,67 @@ namespace ContactsSystem.Presentation.WinForms
         private ContactDto? _contact;
 
         public frmAddEditContact(
-            CountryService countryService,
-            ContactService contactService,
-            int contactId = -1)
+      IServiceScopeFactory scopeFactory,
+      int contactId = -1)
         {
             InitializeComponent();
 
-
-            _countryService = countryService;
-            _contactService = contactService;
-
+            _scopeFactory = scopeFactory;
 
             _contactId = contactId;
-
 
             _mode = contactId == -1
                 ? enMode.AddNew
                 : enMode.Update;
         }
 
-        private async Task FillCountriesAsync()
-        {
+        //private async Task FillCountriesAsync()
+        //{
 
-            cbCountry.DataSource =
-                await _countryService.GetAllCountriesAsync();
+        //    cbCountry.DataSource =
+        //        await _countryService.GetAllCountriesAsync();
 
 
-            cbCountry.DisplayMember = "CountryName";
+        //    cbCountry.DisplayMember = "CountryName";
 
-            cbCountry.ValueMember = "CountryId";
+        //    cbCountry.ValueMember = "CountryId";
 
-        }
+        //}
 
         private async Task LoadDataAsync()
         {
+            using IServiceScope scope =
+                _scopeFactory.CreateScope();
 
-            await FillCountriesAsync();
+            var countryService =
+                scope.ServiceProvider
+                    .GetRequiredService<CountryService>();
 
+            var contactService =
+                scope.ServiceProvider
+                    .GetRequiredService<ContactService>();
 
+            cbCountry.DataSource =
+                await countryService.GetAllCountriesAsync();
+
+            cbCountry.DisplayMember = "CountryName";
+            cbCountry.ValueMember = "CountryId";
 
             if (_mode == enMode.AddNew)
             {
-
                 lblMode.Text = "Add New Contact";
 
-
                 _contact = new ContactDto();
-
 
                 return;
             }
 
-
-
-
             _contact =
-                await _contactService.GetContactByIdAsync(_contactId);
-
-
+                await contactService
+                    .GetContactByIdAsync(_contactId);
 
             if (_contact == null)
             {
-
                 MessageBox.Show(
                     $"Contact with ID {_contactId} was not found.");
 
@@ -92,48 +91,32 @@ namespace ContactsSystem.Presentation.WinForms
                 return;
             }
 
-
-
-
             lblMode.Text =
                 $"Edit Contact ID = {_contactId}";
-
 
             lblContactID.Text =
                 _contact.ContactId.ToString();
 
-
-
             txtFirstName.Text =
                 _contact.FirstName;
-
 
             txtLastName.Text =
                 _contact.LastName;
 
-
             txtEmail.Text =
                 _contact.Email;
-
 
             txtPhone.Text =
                 _contact.Phone;
 
-
             txtAddress.Text =
                 _contact.Address;
-
-
 
             dtpDateOfBirth.Value =
                 _contact.DateOfBirth;
 
-
-
             cbCountry.SelectedValue =
                 _contact.CountryId;
-
-
 
             if (!string.IsNullOrEmpty(_contact.ImagePath))
             {
@@ -141,10 +124,8 @@ namespace ContactsSystem.Presentation.WinForms
                     _contact.ImagePath;
             }
 
-
             llRemoveImage.Visible =
                 !string.IsNullOrEmpty(_contact.ImagePath);
-
         }
 
         private async void frmAddEditContact_Load(
@@ -155,17 +136,14 @@ namespace ContactsSystem.Presentation.WinForms
         }
 
         private async void btnSave_Click(
-            object sender,
-            EventArgs e)
+     object sender,
+     EventArgs e)
         {
-
             if (_contact == null)
             {
                 MessageBox.Show("Contact is not loaded.");
                 return;
             }
-
-
 
             if (cbCountry.SelectedValue == null)
             {
@@ -173,75 +151,58 @@ namespace ContactsSystem.Presentation.WinForms
                 return;
             }
 
-
-
             _contact.FirstName =
                 txtFirstName.Text;
-
 
             _contact.LastName =
                 txtLastName.Text;
 
-
             _contact.Email =
                 txtEmail.Text;
-
 
             _contact.Phone =
                 txtPhone.Text;
 
-
             _contact.Address =
                 txtAddress.Text;
-
-
 
             _contact.DateOfBirth =
                 dtpDateOfBirth.Value;
 
-
-
             _contact.CountryId =
                 (int)cbCountry.SelectedValue;
-
-
 
             _contact.ImagePath =
                 pictureBox1.ImageLocation ?? "";
 
+            using IServiceScope scope =
+                _scopeFactory.CreateScope();
 
-            if (await _contactService.SaveAsync(_contact))
+            var contactService =
+                scope.ServiceProvider
+                    .GetRequiredService<ContactService>();
+
+            if (await contactService.SaveAsync(_contact))
             {
-
                 MessageBox.Show(
                     "Data Saved Successfully.");
 
-
-
                 _mode = enMode.Update;
-
 
                 _contactId =
                     _contact.ContactId;
 
-
-
                 lblMode.Text =
                     $"Edit Contact ID = {_contact.ContactId}";
 
-
                 lblContactID.Text =
                     _contact.ContactId.ToString();
-
             }
             else
             {
-
                 MessageBox.Show(
                     "Data was not saved.");
-
             }
-
         }
 
         private void btnClose_Click(

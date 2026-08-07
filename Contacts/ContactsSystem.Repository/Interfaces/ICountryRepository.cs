@@ -1,4 +1,5 @@
 ﻿using ContactsSystem.Contracts.Countries;
+using ContactsSystem.EFCore.Entities;
 
 namespace ContactsSystem.Repository.Interfaces
 {
@@ -15,7 +16,7 @@ namespace ContactsSystem.Repository.Interfaces
         Task<List<CountryDto>> GetAllAsync();
 
 
-        Task<int> AddAsync(CountryDto country);
+        Task<Country> AddAsync(CountryDto country);
 
 
         Task<bool> UpdateAsync(CountryDto country);

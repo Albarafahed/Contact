@@ -1,43 +1,73 @@
-﻿
-
-
-using ContactsSystem.Contracts.Countries;
+﻿using ContactsSystem.Contracts.Countries;
 using ContactsSystem.Repository.Interfaces;
 
-namespace ContactsSystem.Services.Services
+namespace ContactsSystem.Services.Services;
+
+public class CountryService
 {
+    private readonly ICountryRepository _countryRepository;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public class CountryService
+    public CountryService(
+        ICountryRepository countryRepository,
+        IUnitOfWork unitOfWork)
     {
-
-        private readonly ICountryRepository _countryRepository;
-
-        public CountryService(ICountryRepository countryRepository)
-            => _countryRepository = countryRepository;
-       
-        public async Task<CountryDto?> GetCountryByIdAsync(int id)
-            => await _countryRepository.GetByIdAsync(id);
-
-        public async Task<CountryDto?> GetCountryByNameAsync(string name)
-            => await _countryRepository.GetByNameAsync(name);
-
-        public async Task<List<CountryDto>> GetAllCountriesAsync()
-            => await _countryRepository.GetAllAsync();
-
-        public async Task<int> AddCountryAsync(CountryDto country)
-            => await _countryRepository.AddAsync(country);
-
-        public async Task<bool> UpdateCountryAsync(CountryDto country)
-            => await _countryRepository.UpdateAsync(country);
-
-        public async Task<bool> DeleteCountryAsync(int id)
-            => await _countryRepository.DeleteAsync(id);
-        public async Task<bool> IsCountryExistByIdAsync(int id)
-            => await _countryRepository.ExistsByIdAsync(id);
-       
-        public async Task<bool> IsCountryExistByNameAsync(string name)
-            => await _countryRepository.ExistsByNameAsync(name);
-       
+        _countryRepository = countryRepository;
+        _unitOfWork = unitOfWork;
     }
 
+    public Task<CountryDto?> GetCountryByIdAsync(int id)
+        => _countryRepository.GetByIdAsync(id);
+
+    public Task<CountryDto?> GetCountryByNameAsync(string name)
+        => _countryRepository.GetByNameAsync(name);
+
+    public Task<List<CountryDto>> GetAllCountriesAsync()
+        => _countryRepository.GetAllAsync();
+
+    public async Task<CountryDto?> AddCountryAsync(CountryDto country)
+    {
+        var entity =
+            await _countryRepository.AddAsync(country);
+
+        var rowsAffected =
+            await _unitOfWork.SaveChangesAsync();
+
+        if (rowsAffected <= 0)
+            return null;
+
+        return new CountryDto
+        {
+            CountryId = entity.CountryId,
+            CountryName = entity.CountryName
+        };
+    }
+
+    public async Task<bool> UpdateCountryAsync(CountryDto country)
+    {
+        var updated =
+            await _countryRepository.UpdateAsync(country);
+
+        if (!updated)
+            return false;
+
+        return await _unitOfWork.SaveChangesAsync() > 0;
+    }
+
+    public async Task<bool> DeleteCountryAsync(int id)
+    {
+        var deleted =
+            await _countryRepository.DeleteAsync(id);
+
+        if (!deleted)
+            return false;
+
+        return await _unitOfWork.SaveChangesAsync() > 0;
+    }
+
+    public Task<bool> IsCountryExistByIdAsync(int id)
+        => _countryRepository.ExistsByIdAsync(id);
+
+    public Task<bool> IsCountryExistByNameAsync(string name)
+        => _countryRepository.ExistsByNameAsync(name);
 }

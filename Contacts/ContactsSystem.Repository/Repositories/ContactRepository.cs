@@ -1,9 +1,10 @@
-﻿using ContactsSystem.Contracts.Contacts;
+﻿#pragma warning disable IDE0290
+using ContactsSystem.Contracts.Contacts;
 using ContactsSystem.EFCore;
 using ContactsSystem.EFCore.Entities;
 using ContactsSystem.Repository.Interfaces;
 using Microsoft.EntityFrameworkCore;
-
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 namespace ContactsSystem.Repository.Repositories
 {
     public class ContactRepository : IContactRepository
@@ -12,34 +13,23 @@ namespace ContactsSystem.Repository.Repositories
 
         public ContactRepository(ContactsDbContext context)
         {
+           
             _context = context;
         }
 
-        public async Task<ContactDto> GetByIdAsync(int id)
+        public async Task<ContactDto?> GetByIdAsync(int id)
         {
-            var contact = await _context.Contacts
-                .FirstOrDefaultAsync(c => c.ContactId == id);
+            var contact = await _context.Contacts.AsNoTracking()
+                .SingleOrDefaultAsync(c => c.ContactId == id);
 
-            if (contact == null)
-                return null!;
+            return contact == null ? null : MapToDto(contact);
 
-            return new ContactDto
-            {
-                ContactId = contact.ContactId,
-                FirstName = contact.FirstName,
-                LastName = contact.LastName,
-                Email = contact.Email,
-                Phone = contact.Phone,
-                Address = contact.Address,
-                DateOfBirth = contact.DateOfBirth,
-                CountryId = contact.CountryId,
-                ImagePath = contact.ImagePath ?? string.Empty
-            };
         }
 
         public async Task<List<ContactDto>> GetAllAsync()
         {
-            return await _context.Contacts
+
+            return await _context.Contacts.AsNoTracking()
                 .Select(c => new ContactDto
                 {
                     ContactId = c.ContactId,
@@ -55,7 +45,7 @@ namespace ContactsSystem.Repository.Repositories
                 .ToListAsync();
         }
 
-        public async Task<int> AddAsync(ContactDto contact)
+        public async Task<Contact> AddAsync(ContactDto contact)
         {
             var entity = new Contact
             {
@@ -71,17 +61,15 @@ namespace ContactsSystem.Repository.Repositories
                     : contact.ImagePath
             };
 
-            _context.Contacts.Add(entity);
+            await _context.Contacts.AddAsync(entity);
 
-            await _context.SaveChangesAsync();
-
-            return entity.ContactId;
+            return entity;
         }
 
         public async Task<bool> UpdateAsync(ContactDto contact)
         {
             var entity = await _context.Contacts
-                .FirstOrDefaultAsync(c => c.ContactId == contact.ContactId);
+                .FindAsync(contact.ContactId);
 
             if (entity == null)
                 return false;
@@ -94,23 +82,23 @@ namespace ContactsSystem.Repository.Repositories
             entity.DateOfBirth = contact.DateOfBirth;
             entity.CountryId = contact.CountryId;
             entity.ImagePath = string.IsNullOrWhiteSpace(contact.ImagePath)
-                    ? null
-                    : contact.ImagePath;
+                ? null
+                : contact.ImagePath;
 
-            return await _context.SaveChangesAsync() > 0;
+            return true;
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
             var entity = await _context.Contacts
-                .FirstOrDefaultAsync(c => c.ContactId == id);
+                .FindAsync(id);
 
             if (entity == null)
                 return false;
 
             _context.Contacts.Remove(entity);
 
-            return await _context.SaveChangesAsync() > 0;
+            return true;
         }
 
         public async Task<bool> ExistsAsync(int id)
@@ -118,5 +106,30 @@ namespace ContactsSystem.Repository.Repositories
             return await _context.Contacts
                 .AnyAsync(c => c.ContactId == id);
         }
+
+        private static ContactDto MapToDto(Contact contact)
+        {
+            return new ContactDto
+            {
+                ContactId = contact.ContactId,
+                FirstName = contact.FirstName,
+                LastName = contact.LastName,
+                Email = contact.Email,
+                Phone = contact.Phone,
+                Address = contact.Address,
+                DateOfBirth = contact.DateOfBirth,
+                CountryId = contact.CountryId,
+                ImagePath = contact.ImagePath ?? string.Empty
+            };
+        }
+
+        public static void PreviewSQLUsingToQueryString(string SQLString)
+        {
+            Console.WriteLine("\nPreview SQL using ToQueryString():");
+            Console.WriteLine("----------------------------------");
+            Console.WriteLine(SQLString);
+            Console.WriteLine();
+        }
     }
 }
+        

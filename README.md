@@ -195,6 +195,11 @@ Unlike the original version of the project, this version follows a modern layere
 
 The application follows a **Layered Architecture**, where each project has a single responsibility. This separation makes the application easier to maintain, extend, and test.
 
+<p align="center">
+<img src="Images/Architecture.png" width="850">
+</p>
+
+
 ```text
                          +------------------------------------------------+
                          |          Presentation Layer                    |
